@@ -1,16 +1,17 @@
+//using hashtable solution
 class Solution {
 public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
         int n = bulbs.size(); 
-        //sort(bulbs.begin(), bulbs.end()); 
-        unordered_map<int, int> freq;
+        vector<int> freq(101,0); 
         vector<int> ans; 
         for(auto x: bulbs){
             freq[x]++; 
         }
-        for(auto [key,value]: freq){
-            if(value % 2 != 0){
-                ans.push_back(key); 
+        // sort(freq.begin(), freq.end());  
+        for(int i = 0; i < 101; i++){
+            if(freq[i] % 2 != 0){
+                ans.push_back(i); 
             }
         }            
 
